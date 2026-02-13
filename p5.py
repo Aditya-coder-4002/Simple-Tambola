@@ -1,11 +1,6 @@
 import random
 import sys
 
-# Simple human-friendly check:
-# - Host selects 5 numbers (1-99)
-# - Each player gives 10 unique numbers
-# - If all 5 host numbers are inside a player's 10 numbers, that player wins
-
 def gen_host(k=5):
     return set(random.sample(range(1, 100), k))
 
@@ -22,7 +17,7 @@ def get_player(i, k=10):
             print("Invalid input. Use integers only.")
 
 def check_players(players, host):
-    # Check each player in order; first to have all host numbers wins
+   
     for pid in sorted(players.keys()):
         if host.issubset(players[pid]):
             return pid
@@ -30,7 +25,6 @@ def check_players(players, host):
 
 def main(demo=False):
     if demo:
-        # demo with 3 random players
         players = {i: set(random.sample(range(1,100), 10)) for i in range(1, 4)}
         print("Demo players and their numbers:")
         for pid, nums in players.items():
